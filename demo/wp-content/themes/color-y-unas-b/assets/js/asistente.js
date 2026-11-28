@@ -28,12 +28,11 @@ function cyuAsistente( raiz ) {
 			if ( primera && x.precioPrimera && x.duracion ) precio += '<p class="asist-dur">' + x.duracion + '</p>';
 		}
 		let acciones = '';
-		if ( ! x.sinReserva ) acciones += boton( T.reservar, reservar, 'rosa' );
-		if ( x.whatsappDestacado && x.sinReserva ) acciones += boton( T.whatsapp, wa, 'rosa' );
+		acciones += boton( T.reservar, reservar, 'rosa' );
 		let enlaces = '';
 		if ( c ) enlaces += '<a class="link-line label" href="' + c[ 1 ] + '">Ver más de ' + c[ 0 ] + ' →</a>';
 		if ( x.verServicios ) enlaces += '<a class="link-line label" href="#servicios">' + T.verServicios + '</a>';
-		if ( ! ( x.whatsappDestacado && x.sinReserva ) ) enlaces += '<a class="link-line label" href="' + wa + '">' + T.whatsapp + '</a>';
+		enlaces += '<a class="link-line label" href="' + wa + '">' + T.whatsapp + '</a>';
 		raiz.innerHTML = '<p class="asist-prog label">' + ( primera ? D.introPrimera : D.intro ) + '…</p><h3 class="asist-q" tabindex="-1">' + x.nombre + '</h3>'
 			+ '<div class="asist-res">' + precio + '<p class="asist-linea">' + x.linea + '</p>' + ( x.nota ? '<p class="asist-nota">' + x.nota + '</p>' : '' )
 			+ acciones + '<p class="asist-enlaces">' + enlaces + '</p></div>' + pie( true );
@@ -70,7 +69,7 @@ function cyuAsistente( raiz ) {
 	caja.className = 'flot';
 	caja.innerHTML = '<div class="flot-card" id="flot-card" role="dialog" aria-labelledby="flot-t" hidden>'
 		+ '<button type="button" class="flot-x" aria-label="Cerrar">×</button>'
-		+ '<p class="flot-t" id="flot-t">¿Qué necesitas <em>hoy</em>?</p><div class="asist"></div>'
+		+ '<p class="flot-t" id="flot-t">¿Qué necesitas <em>hoy?</em></p><div class="asist"></div>'
 		+ '<button type="button" class="asist-link flot-mirar">Solo estoy mirando</button></div>'
 		+ '<button type="button" class="flot-boton" aria-expanded="false" aria-controls="flot-card" hidden>¿Te ayudo a elegir?</button>';
 	document.body.appendChild( caja );
@@ -108,6 +107,6 @@ function cyuAsistente( raiz ) {
 	new IntersectionObserver( es => caja.classList.toggle( 'oculta', es[0].isIntersecting ), { threshold: .15 } ).observe( seccion.closest( 'section' ) );
 
 	if ( leer() ) return cerrar( false );
-	const alBajar = () => { if ( scrollY <= 40 ) return; removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };
+	const alBajar = () => { if ( scrollY <= 4 ) return; removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };
 	addEventListener( 'scroll', alBajar, { passive: true } );
 } )();

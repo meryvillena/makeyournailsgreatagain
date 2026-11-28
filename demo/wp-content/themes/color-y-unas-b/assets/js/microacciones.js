@@ -220,3 +220,21 @@ addEventListener('resize',()=>{const o=document.getElementById('overlay'),b=docu
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   b.addEventListener('click',()=>scrollTo({top:0,behavior:reducido?'auto':'smooth'}));
 })();
+
+/* --- Demo: aviso de a dónde llevaría cada enlace de reserva o WhatsApp ---
+   Solo actúa mientras los enlaces son marcadores (#reservar-…, #whatsapp…); con enlaces reales no hace nada. */
+(()=>{
+  const dlg=document.createElement('dialog');dlg.className='redir';dlg.setAttribute('aria-labelledby','redir-t');
+  dlg.innerHTML='<p class="redir-t" id="redir-t"></p><p class="redir-tx"></p><form method="dialog"><button class="redir-ok">Seguir viendo la demo</button></form>';
+  document.body.appendChild(dlg);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#reservar"],a[href^="#whatsapp"]');if(!a)return;
+    const f=a.closest('.servicio > .fila');if(f&&f.parentElement.querySelector('.fila-det'))return; /* la fila abre su ficha */
+    e.preventDefault();e.stopPropagation();
+    const h=a.getAttribute('href'),wa=h.startsWith('#whatsapp'),torrent=h.includes('torrent');
+    dlg.querySelector('.redir-t').innerHTML=wa?'Aquí se abriría <em>WhatsApp</em>':'Aquí se abriría <em>Booksy</em>';
+    dlg.querySelector('.redir-tx').textContent='Esto es una demo. En vuestra web, este botón lleva '+(wa?'al WhatsApp del salón':'a vuestra agenda de Booksy'+(torrent?' de Torrent':'')+' para elegir día y hora')+'.';
+    if(!dlg.open)dlg.showModal();
+  },true);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();

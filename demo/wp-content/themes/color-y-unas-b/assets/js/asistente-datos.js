@@ -4,7 +4,7 @@
 window.CYU_ASISTENTE = {
 	intro: 'Te recomendamos',
 	introPrimera: 'Si es tu primera vez, te recomendamos',
-	textos: { paso: 'Paso', atras: '← Volver', reinicio: 'Empezar de nuevo', reservar: 'Reservar →', whatsapp: 'Escribir por WhatsApp →', verServicios: 'Ver servicios →', primeraVez: 'Primera vez. Después, ' },
+	textos: { paso: 'Paso', atras: '← Volver', reinicio: 'Empezar de nuevo', reservar: 'Reservar en Booksy →', whatsapp: 'Escribir por WhatsApp →', verServicios: 'Ver servicios →', primeraVez: 'Primera vez. Después, ' },
 	preguntas: {
 		primera: { texto: '¿Es tu primera vez con nosotras?', opciones: [ { id: 'si', texto: 'Sí' }, { id: 'no', texto: 'No' } ] },
 		buscas: { texto: '¿Qué buscas hoy?', opciones: [ { id: 'unas', texto: 'Uñas' }, { id: 'cara', texto: 'Cara y mirada' }, { id: 'relajar', texto: 'Relajarme' }, { id: 'depilar', texto: 'Depilarme' }, { id: 'nolose', texto: 'No lo sé' } ] },
@@ -27,7 +27,7 @@ window.CYU_ASISTENTE = {
 		'relajar.60': { nombre: 'Masaje relajante, 45 minutos', precio: '50 €', duracion: '45 min', linea: 'Desconecta del estrés y libera tensiones.', cat: 'cuerpo' },
 		'relajar.mas': { nombre: 'Masaje relajante, 60 minutos', precio: '60 €', duracion: '1 h', linea: 'Desconecta del estrés y libera tensiones.', cat: 'cuerpo' },
 		'depilar.duradero': { nombre: 'Láser cuerpo completo mujer', precio: '95 €', precioPrimera: '50 €', duracion: '1 h', linea: 'Todo el cuerpo en una sola sesión. En hombre, primera vez: 80 €.', nota: 'Si ahora te depilas con cera, cuéntanoslo antes de empezar con el láser.', cat: 'laser', whatsappDestacado: true },
-		'depilar.puntual': { nombre: 'Depilación con cera', precio: 'Desde 7 €', linea: 'Por zonas, con cera o con hilo.', cat: 'depilacion', sinReserva: true },
-		'nolose': { nombre: 'Cuéntanos qué buscas', linea: 'Escríbenos por WhatsApp y lo vemos juntas.', whatsappDestacado: true, sinReserva: true, verServicios: true }
+		'depilar.puntual': { nombre: 'Depilación con cera', precio: 'Desde 7 €', linea: 'Por zonas, con cera o con hilo.', cat: 'depilacion' },
+		'nolose': { nombre: 'Cuéntanos qué buscas', linea: 'Reserva en Booksy o escríbenos y lo vemos juntas.', verServicios: true }
 	}
 };

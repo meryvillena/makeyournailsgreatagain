@@ -685,3 +685,33 @@ transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));tra
 .flot .flot-mirar{color:var(--tinta)}
 .flot .asist-op{background:rgba(255,45,171,.36)}.flot .asist-op:hover{background:var(--rosa)}
 .flot .flot-mirar:hover,.flot .flot-mirar:focus-visible,.flot .flot-mirar.si{color:#9E0B64}
+/* respuesta inmediata: la inclinación sigue al ratón como en las tarjetas de la web y la entrada es más corta */
+.flot .flot-card:hover{transition:transform .08s linear}
+.flot .flot-card{will-change:transform;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);animation-duration:.45s}
+.flot .flot-card :is(.flot-t,.asist-q,.asist-op:nth-child(n),.flot-mirar){animation-duration:.3s}
+.flot .flot-card .flot-t{animation-delay:.08s}.flot .flot-card .asist-q{animation-delay:.11s}
+.flot .flot-card .asist-op:nth-child(1){animation-delay:.14s}.flot .flot-card .asist-op:nth-child(2){animation-delay:.17s}.flot .flot-card .asist-op:nth-child(3){animation-delay:.2s}.flot .flot-card .asist-op:nth-child(4){animation-delay:.23s}.flot .flot-card .asist-op:nth-child(5){animation-delay:.26s}
+.flot .flot-card .flot-mirar{animation-delay:.2s}
+
+/* ============ Aviso de redirección (demo) ============ */
+.redir{border:0;border-radius:28px;padding:32px 28px;width:min(420px,calc(100vw - 32px));margin:auto;text-align:center;color:var(--tinta);background:#ffe3f2;box-shadow:0 40px 90px rgba(10,10,10,.3),0 14px 40px rgba(255,45,171,.3)}
+.redir::backdrop{background:rgba(10,10,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.redir[open]{animation:flot-pop .45s cubic-bezier(.2,1.5,.4,1) backwards}
+.redir-t{font:400 28px/1.1 var(--display);text-transform:uppercase;margin:0 0 12px}
+.redir-t em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;font-size:1.5em;color:#C4107E}
+.redir-tx{font:400 16px/1.5 var(--sans);margin:0 0 22px}
+.redir-ok,.flot .asist .wp-block-button__link{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--rosa);color:var(--tinta);font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:translate .25s,background .25s,color .25s}
+.redir-ok:hover,.flot .asist .wp-block-button__link:hover{translate:0 -3px;background:var(--tinta);color:#fff}
+@media (prefers-reduced-motion:reduce){.redir[open]{animation:none}}
+/* «hoy?» separado de la palabra anterior */
+.flot-t em,.sec-asistente h2 em{margin-left:.14em}
+/* en el pop-up, todos los botones se comportan igual: principales en píldora, secundarios como texto */
+.flot .asist .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.flot .asist-res .wp-block-button__link:hover{background:#fff;color:var(--tinta)}
+.flot .asist .asist-link,.flot .asist .asist-enlaces a,.flot .flot-mirar{min-height:44px;display:inline-flex;flex-direction:row;align-items:center;border:0;background:none;padding:0;font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-underline-offset:6px;text-decoration-thickness:2px;transition:color .2s}
+.flot .asist .asist-link,.flot .flot-mirar{color:var(--tinta)}
+.flot .asist .asist-enlaces a{color:#fff}
+.flot .asist .asist-enlaces a::after,.flot .asist .asist-enlaces a::before{content:none}
+.flot .asist .asist-link:hover,.flot .asist .asist-link:focus-visible{color:#9E0B64;text-decoration:underline}
+.flot .asist .asist-enlaces a:hover,.flot .asist .asist-enlaces a:focus-visible{color:var(--rosa);text-decoration:underline}
+.flot .flot-mirar{display:flex;width:max-content}
