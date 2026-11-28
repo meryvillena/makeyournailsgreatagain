@@ -610,3 +610,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;font:600 12px var(--sans);le
 .glass{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .lb{touch-action:pinch-zoom}
 @media (pointer:coarse){.glass::before{content:"";display:block;width:44px;height:5px;margin:8px auto -5px;border-radius:3px;background:rgba(255,255,255,.45)}}
+
+/* ============ PORTADA: titular y los tres arcos en la primera pantalla ============ */
+.hero.hero-fotos{height:100svh;min-height:620px;padding:96px 0 20px;justify-content:flex-start;gap:clamp(14px,2.5vh,28px)}
+.hero-fotos>*{margin-block:0}
+.hero-fotos h1.d{font-size:clamp(40px,min(6.4vw,10vh),112px);margin-top:10px}
+.hero-fotos .hero-fila{margin-top:0;align-items:center}
+.hero-fotos .foto-portada{flex:1;min-height:0;padding:0;width:100%}
+.hero-fotos .foto-portada .wrap,.hero-fotos .ventana-doble{height:100%}
+.hero-fotos .ventana-doble{grid-template-rows:minmax(0,1fr)}
+.hero-fotos .ventana-doble>*{margin-block:0}
+.hero-fotos .ventana-doble .ventana,.hero-fotos .ventana-doble .ventana:nth-child(2){height:82%;min-height:0}
+.hero-fotos .ventana-doble .ventana.ventana-centro{height:100%}
+@media(max-width:760px){
+.hero.hero-fotos{padding-top:88px;gap:14px}
+.hero-fotos h1.d{font-size:clamp(34px,min(11.5vw,6.4vh),64px)}
+.hero-fotos .hero-fila{gap:12px}
+.hero-fotos p.lead{font-size:15px}
+.hero-fotos .hero-btns{gap:10px}
+}
+/* arcos más verticales en ordenador para que no se corten las uñas */
+@media(min-width:761px){.hero-fotos .ventana-doble{max-width:min(100%,120vh);margin-inline:auto}.hero-fotos .ventana.pos-a img{object-position:50% 40%}}
