@@ -665,3 +665,23 @@ transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));tra
 @keyframes flot-entra{from{opacity:0;translate:0 26px}}
 @media(max-width:760px){.flot{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.flot-card{max-height:80svh;padding:22px 18px 12px}.flot-t{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.flot-card,.flot-boton{animation:none}.flot{transition:none}}
+/* Sin bordes en las cards del asistente; el pop-up entra con rebote y desenfoque */
+.asist{border:0;box-shadow:0 30px 70px rgba(10,10,10,.12),0 10px 30px rgba(255,45,171,.16)}
+.flot .asist{box-shadow:none}
+.flot .flot-card{box-shadow:0 40px 90px rgba(10,10,10,.32),0 14px 40px rgba(255,45,171,.28);animation:flot-pop .75s cubic-bezier(.2,1.5,.4,1) backwards}
+.flot .flot-card :is(.flot-t,.asist-q,.asist-op:nth-child(n),.flot-mirar){animation:flot-sube .5s cubic-bezier(.2,1.4,.4,1) .25s backwards}
+.flot .flot-card .asist-q{animation-delay:.32s}
+.flot .flot-card .asist-op:nth-child(1){animation-delay:.4s}
+.flot .flot-card .asist-op:nth-child(2){animation-delay:.48s}
+.flot .flot-card .asist-op:nth-child(3){animation-delay:.56s}
+.flot .flot-card .asist-op:nth-child(4){animation-delay:.64s}
+.flot .flot-card .asist-op:nth-child(5){animation-delay:.72s}
+.flot .flot-card .flot-mirar{animation-delay:.6s}
+@keyframes flot-pop{from{opacity:0;scale:.5;translate:0 60px;filter:blur(14px)}55%{opacity:1;filter:blur(0)}}
+@keyframes flot-sube{from{opacity:0;translate:0 16px;scale:.85}}
+@media (prefers-reduced-motion:reduce){.flot .flot-card,.flot .flot-card *{animation:none!important}}
+/* sin filo blanco: cristal más transparente y teñido de rosa */
+.flot .flot-card{border:0;outline:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,45,171,.3),transparent 70%),rgba(255,214,238,.46);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4)}
+.flot .flot-mirar{color:var(--tinta)}
+.flot .asist-op{background:rgba(255,45,171,.36)}.flot .asist-op:hover{background:var(--rosa)}
+.flot .flot-mirar:hover,.flot .flot-mirar:focus-visible,.flot .flot-mirar.si{color:#9E0B64}
