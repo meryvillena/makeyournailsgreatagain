@@ -59,7 +59,7 @@ function cyuAsistente( raiz ) {
 	raiz.classList.add( 'listo' );
 }
 
-/* Card flotante: el mismo asistente en pequeño. Se abre sola una vez por visita; al cerrarla queda un botón para volver.
+/* Pop-up de cristal: el mismo asistente en pequeño. Se abre solo al empezar a bajar, una vez por visita; al cerrarla queda un botón para volver.
    Solo guarda, en la pestaña, que se ha cerrado. */
 (() => {
 	const seccion = document.querySelector( '[data-asistente]' );
@@ -90,16 +90,24 @@ function cyuAsistente( raiz ) {
 	}
 	boton.addEventListener( 'click', () => abrir( true ) );
 	card.querySelector( '.flot-x' ).addEventListener( 'click', () => cerrar( true ) );
-	card.querySelector( '.flot-mirar' ).addEventListener( 'click', () => cerrar( true ) );
+	const mirar = card.querySelector( '.flot-mirar' );
+	/* se ve en rosa y subrayado un instante antes de cerrar */
+	mirar.addEventListener( 'click', () => { mirar.classList.add( 'si' ); setTimeout( () => { cerrar( true ); mirar.classList.remove( 'si' ); }, 450 ); } );
 	card.addEventListener( 'click', e => { if ( e.target.closest( 'a[href^="#"]' ) ) cerrar( false ); } );
-	card.addEventListener( 'keydown', e => { if ( e.key === 'Escape' ) cerrar( true ); } );
+	document.addEventListener( 'keydown', e => { if ( e.key === 'Escape' && ! card.hidden ) cerrar( true ); } );
+
+	/* se inclina al pasar el ratón, como las tarjetas de la web */
+	if ( matchMedia( '(hover:hover) and (pointer:fine)' ).matches && ! matchMedia( '(prefers-reduced-motion:reduce)' ).matches ) {
+		card.addEventListener( 'mousemove', e => { const r = card.getBoundingClientRect(), px = ( e.clientX - r.left ) / r.width - .5, py = ( e.clientY - r.top ) / r.height - .5; card.style.setProperty( '--ry', ( px * 12 ) + 'deg' ); card.style.setProperty( '--rx', ( -py * 12 ) + 'deg' ); } );
+		card.addEventListener( 'mouseleave', () => { card.style.setProperty( '--rx', '0deg' ); card.style.setProperty( '--ry', '0deg' ); } );
+	}
+	/* quien va directo al test grande no necesita el pop-up */
+	document.querySelectorAll( 'a[href="#asistente"]' ).forEach( a => a.addEventListener( 'click', () => cerrar( false ) ) );
 
 	/* con el asistente grande en pantalla, la card sobra */
 	new IntersectionObserver( es => caja.classList.toggle( 'oculta', es[0].isIntersecting ), { threshold: .15 } ).observe( seccion.closest( 'section' ) );
 
 	if ( leer() ) return cerrar( false );
-	const sola = () => { removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };
-	const alBajar = () => { if ( scrollY > 200 ) sola(); };
+	const alBajar = () => { if ( scrollY <= 40 ) return; removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };
 	addEventListener( 'scroll', alBajar, { passive: true } );
-	setTimeout( sola, 5000 );
 } )();
