@@ -1,7 +1,6 @@
 /* Asistente «¿Qué necesitas hoy?». Sin servidor: no guarda ni envía nada. Textos en asistente-datos.js. */
-(() => {
-	const D = window.CYU_ASISTENTE, L = window.CYU_LINKS || {}, raiz = document.querySelector('[data-asistente]');
-	if (!D || !raiz) return;
+function cyuAsistente( raiz ) {
+	const D = window.CYU_ASISTENTE, L = window.CYU_LINKS || {};
 	const T = D.textos, r = {};
 	let paso = 0;
 
@@ -58,4 +57,49 @@
 	} );
 	pintar();
 	raiz.classList.add( 'listo' );
+}
+
+/* Card flotante: el mismo asistente en pequeño. Se abre sola una vez por visita; al cerrarla queda un botón para volver.
+   Solo guarda, en la pestaña, que se ha cerrado. */
+(() => {
+	const seccion = document.querySelector( '[data-asistente]' );
+	if ( ! window.CYU_ASISTENTE || ! seccion ) return;
+	cyuAsistente( seccion );
+
+	const caja = document.createElement( 'div' );
+	caja.className = 'flot';
+	caja.innerHTML = '<div class="flot-card" id="flot-card" role="dialog" aria-labelledby="flot-t" hidden>'
+		+ '<button type="button" class="flot-x" aria-label="Cerrar">×</button>'
+		+ '<p class="flot-t" id="flot-t">¿Qué necesitas <em>hoy</em>?</p><div class="asist"></div>'
+		+ '<button type="button" class="asist-link flot-mirar">Solo estoy mirando</button></div>'
+		+ '<button type="button" class="flot-boton" aria-expanded="false" aria-controls="flot-card" hidden>¿Te ayudo a elegir?</button>';
+	document.body.appendChild( caja );
+	const card = caja.querySelector( '.flot-card' ), boton = caja.querySelector( '.flot-boton' );
+	cyuAsistente( card.querySelector( '.asist' ) );
+
+	const leer = () => { try { return sessionStorage.getItem( 'cyu-card' ); } catch ( e ) { return null; } };
+	const anotar = () => { try { sessionStorage.setItem( 'cyu-card', 'cerrada' ); } catch ( e ) {} };
+	let decidida = false;
+	function abrir( foco ) {
+		decidida = true; card.hidden = false; boton.hidden = true; boton.setAttribute( 'aria-expanded', 'true' );
+		if ( foco ) card.querySelector( '.flot-x' ).focus();
+	}
+	function cerrar( foco ) {
+		decidida = true; card.hidden = true; boton.hidden = false; boton.setAttribute( 'aria-expanded', 'false' ); anotar();
+		if ( foco ) boton.focus();
+	}
+	boton.addEventListener( 'click', () => abrir( true ) );
+	card.querySelector( '.flot-x' ).addEventListener( 'click', () => cerrar( true ) );
+	card.querySelector( '.flot-mirar' ).addEventListener( 'click', () => cerrar( true ) );
+	card.addEventListener( 'click', e => { if ( e.target.closest( 'a[href^="#"]' ) ) cerrar( false ); } );
+	card.addEventListener( 'keydown', e => { if ( e.key === 'Escape' ) cerrar( true ); } );
+
+	/* con el asistente grande en pantalla, la card sobra */
+	new IntersectionObserver( es => caja.classList.toggle( 'oculta', es[0].isIntersecting ), { threshold: .15 } ).observe( seccion.closest( 'section' ) );
+
+	if ( leer() ) return cerrar( false );
+	const sola = () => { removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };
+	const alBajar = () => { if ( scrollY > 200 ) sola(); };
+	addEventListener( 'scroll', alBajar, { passive: true } );
+	setTimeout( sola, 5000 );
 } )();
