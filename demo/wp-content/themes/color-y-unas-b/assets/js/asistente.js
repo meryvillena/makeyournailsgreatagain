@@ -70,24 +70,25 @@ function cyuAsistente( raiz ) {
 	caja.innerHTML = '<div class="flot-card" id="flot-card" role="dialog" aria-labelledby="flot-t" hidden>'
 		+ '<button type="button" class="flot-x" aria-label="Cerrar">×</button>'
 		+ '<p class="flot-t" id="flot-t">¿Qué necesitas <em>hoy?</em></p><div class="asist"></div>'
-		+ '<button type="button" class="asist-link flot-mirar">Solo estoy mirando</button></div>'
-		+ '<button type="button" class="flot-boton" aria-expanded="false" aria-controls="flot-card" hidden>¿Te ayudo a elegir?</button>';
+		+ '<button type="button" class="asist-link flot-mirar">Solo estoy mirando</button></div>';
 	document.body.appendChild( caja );
-	const card = caja.querySelector( '.flot-card' ), boton = caja.querySelector( '.flot-boton' );
+	const card = caja.querySelector( '.flot-card' ), boton = document.querySelector( '.dock-ayuda' );
 	cyuAsistente( card.querySelector( '.asist' ) );
 
 	const leer = () => { try { return sessionStorage.getItem( 'cyu-card' ); } catch ( e ) { return null; } };
 	const anotar = () => { try { sessionStorage.setItem( 'cyu-card', 'cerrada' ); } catch ( e ) {} };
 	let decidida = false;
 	function abrir( foco ) {
-		decidida = true; card.hidden = false; boton.hidden = true; boton.setAttribute( 'aria-expanded', 'true' );
+		decidida = true; card.hidden = false; boton.setAttribute( 'aria-expanded', 'true' );
 		if ( foco ) card.querySelector( '.flot-x' ).focus();
 	}
 	function cerrar( foco ) {
-		decidida = true; card.hidden = true; boton.hidden = false; boton.setAttribute( 'aria-expanded', 'false' ); anotar();
+		decidida = true; card.hidden = true; boton.setAttribute( 'aria-expanded', 'false' ); anotar();
 		if ( foco ) boton.focus();
 	}
-	boton.addEventListener( 'click', () => abrir( true ) );
+	let enVista = false;
+	/* en la portada abre el pop-up; si el test grande ya está en pantalla, el enlace lleva a él */
+	boton.addEventListener( 'click', e => { if ( enVista ) return; e.preventDefault(); abrir( true ); } );
 	card.querySelector( '.flot-x' ).addEventListener( 'click', () => cerrar( true ) );
 	const mirar = card.querySelector( '.flot-mirar' );
 	/* se ve en rosa y subrayado un instante antes de cerrar */
@@ -104,7 +105,7 @@ function cyuAsistente( raiz ) {
 	document.querySelectorAll( 'a[href="#asistente"]' ).forEach( a => a.addEventListener( 'click', () => cerrar( false ) ) );
 
 	/* con el asistente grande en pantalla, la card sobra */
-	new IntersectionObserver( es => caja.classList.toggle( 'oculta', es[0].isIntersecting ), { threshold: .15 } ).observe( seccion.closest( 'section' ) );
+	new IntersectionObserver( es => { enVista = es[0].isIntersecting; caja.classList.toggle( 'oculta', enVista ); }, { threshold: .15 } ).observe( seccion.closest( 'section' ) );
 
 	if ( leer() ) return cerrar( false );
 	const alBajar = () => { if ( scrollY <= 4 ) return; removeEventListener( 'scroll', alBajar ); if ( ! decidida ) abrir( false ); };

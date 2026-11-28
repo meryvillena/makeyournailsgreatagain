@@ -212,6 +212,17 @@ addEventListener('resize',()=>{const o=document.getElementById('overlay'),b=docu
   ajusta();addEventListener('resize',ajusta);
 })();
 
+/* --- Botones fijos: ayuda para elegir y reservar, siempre a la vista --- */
+(()=>{
+  const reservar=document.querySelector('header a[href*="reservar"], header a[href*="booksy"]'),inicio=document.querySelector('a[href$="/#opiniones"]');
+  if(!reservar)return;
+  const d=document.createElement('nav');d.className='dock';d.setAttribute('aria-label','Reservar y ayuda');
+  d.innerHTML='<a class="dock-ayuda">¿Te ayudo a elegir?</a><a class="dock-reservar">Reservar →</a>';
+  d.firstChild.href=inicio?inicio.getAttribute('href').replace('#opiniones','#asistente'):'/#asistente';
+  d.lastChild.href=reservar.getAttribute('href');
+  document.body.appendChild(d);document.body.classList.add('con-dock');
+})();
+
 /* --- Botón para volver arriba: aparece al llegar al final de la página --- */
 (()=>{
   const b=document.createElement('button');b.className='subir';b.type='button';b.setAttribute('aria-label','Volver arriba');b.innerHTML='<span aria-hidden="true">↑</span>';
