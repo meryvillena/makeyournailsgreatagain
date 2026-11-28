@@ -176,6 +176,14 @@ summary:hover::after,details[open] summary::after{background:var(--rosa);color:v
 details[open] summary::after{rotate:180deg}
 details[open] .dentro{animation:abre .45s ease both}
 @keyframes abre{from{opacity:0;translate:0 -12px}}
+.peligro{display:block;margin-bottom:12px}
+/* el «+» late al entrar en pantalla y gira al acercarse */
+@media (prefers-reduced-motion:no-preference){
+details.visto:not([open]) summary::after{animation:late 1.5s ease-out .5s 3}
+details:not([open]) summary:hover::after,details:not([open]) summary:focus-visible::after{animation:gira .6s ease}
+}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(255,45,171,.65)}25%{scale:1.25;background:var(--rosa);color:var(--tinta)}55%{scale:1}80%,100%{box-shadow:0 0 0 18px rgba(255,45,171,0)}}
+@keyframes gira{50%{rotate:180deg;scale:1.2}}
 #seguir .dentro{max-width:none}
 #seguir .dentro>.lista,#seguir .dentro>p{max-width:72ch}
 .ofertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:16px}
@@ -221,7 +229,7 @@ h2 em,.hero h1 em{display:block!important}
 #beneficios h2 em,#hablamos h2 em{color:#fff}
 @media print{#beneficios h2 em,#hablamos h2 em{color:#000}}
 /* antes y después */
-.antes{margin-top:64px}.antes>h3{font:400 clamp(22px,3vw,36px)/1.15 Archivo,sans-serif;text-transform:uppercase;margin-bottom:24px}
+.antes{margin-top:64px}.antes>h3{font:400 clamp(22px,3vw,36px)/1.15 Archivo,sans-serif;text-transform:uppercase;margin-bottom:12px}.antes>p{margin-bottom:24px}
 .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
 .par figcaption{margin:0 0 10px;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .par .luego figcaption{color:var(--rosa-txt)}
@@ -304,16 +312,18 @@ h2 em,.hero h1 em{display:block!important}
       <li style="--i:2"><p>Contar lo mismo en todas partes</p><p>Encontré dos cuentas de Instagram para Madrid. Mostrar la oficial evita dudas.</p></li>
       <li style="--i:3"><p>Dejar la web limpia por dentro</p><p>Quedan textos de plantilla en inglés en el código. No se ven al visitarla, pero conviene quitarlos</p></li>
     </ul>
-    <div class="aviso">
-      <h3>Y una cosa que conviene revisar ya</h3>
-      <p>En vuestra web hay publicados artículos de casino y apuestas. No aparecen en el menú, así que es fácil no verlos. Si no son vuestros, es posible que alguien haya entrado en la web, y puede afectar a cómo os ve Google. Pedid a quien os la lleve que lo revise cuanto antes, sigáis o no adelante con esta propuesta</p>
-    </div>
     <div class="antes">
-      <h3>Enseñar los precios, antes y después</h3>
+      <h3>Así se vería la primera mejora</h3>
+      <p>Con el precio a la vista, quien os visita decide sin tener que preguntar.</p>
       <div class="par">
         <figure><figcaption>Hoy</figcaption><div class="marco"><img src="img/hoy-unas.jpg" width="1200" height="625" alt="Vuestra página de uñas: servicios sin precio"></div></figure>
         <figure class="luego"><figcaption>Así podría ser</figcaption><div class="marco"><img src="img/unas.jpg" width="1200" height="750" alt="La demo: servicios de uñas con su precio"></div></figure>
       </div>
+    </div>
+    <div class="aviso">
+      <svg class="peligro" viewBox="0 0 48 44" width="52" height="48" aria-hidden="true"><path d="M24 3 45 40H3Z" fill="#FF2DAB" stroke="#FF2DAB" stroke-width="5" stroke-linejoin="round"/><path d="M24 16v11" stroke="#0A0A0A" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="2.8" fill="#0A0A0A"/></svg>
+      <h3>Y una cosa que conviene revisar ya</h3>
+      <p>En vuestra web hay publicados artículos de casino y apuestas. No aparecen en el menú, así que es fácil no verlos. Si no son vuestros, es posible que alguien haya entrado en la web, y puede afectar a cómo os ve Google. Pedid a quien os la lleve que lo revise cuanto antes, sigáis o no adelante con esta propuesta</p>
     </div>
   </div>
 </section>
@@ -377,8 +387,8 @@ h2 em,.hero h1 em{display:block!important}
 
 <section id="datos">
   <div class="w">
-    <h2>Qué es provisional <em>en la demo</em></h2>
-    <p class="intro">Esto es una muestra. Antes de publicarla habría que revisar con vosotras los datos y cambiar lo que es de ejemplo. La mayoría de las fotos no son de vuestro salón.</p>
+    <h2>Esto es <em>una muestra</em></h2>
+    <p class="intro">Antes de publicarla habría que revisar con vosotras los datos y cambiar lo que es de ejemplo. La mayoría de las fotos no son de vuestro salón.</p>
     <details class="claro">
       <summary>Ver el detalle</summary>
       <div class="dentro">
