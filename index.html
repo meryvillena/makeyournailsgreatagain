@@ -255,10 +255,13 @@ h2 em,.hero h1 em{display:block!important}
 .aviso h3{font:400 clamp(21px,2.6vw,32px)/1.15 Archivo,sans-serif;text-transform:uppercase;margin-bottom:12px}
 .aviso p{max-width:70ch}
 @media print{.aviso{background:#fff;color:#000}}
-/* menú hamburguesa en móvil: se despliega como una tarjeta de cristal */
+/* menú: «Ver la demo» destacado; hamburguesa en pantallas estrechas */
+nav .ver a{padding:10px 18px;border-radius:999px;background:var(--rosa);color:var(--tinta)}
+nav .ver a::after{display:none}
+nav .ver a:hover{background:var(--tinta);color:#fff}
 .hamb{display:none}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:700px){
+@media (max-width:900px){
  .js nav{flex-wrap:nowrap;justify-content:space-between;padding:8px 16px}
  .js nav b{font-size:13px}
  .js .hamb{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;color:var(--tinta);cursor:pointer}
@@ -269,10 +272,13 @@ h2 em,.hero h1 em{display:block!important}
  .js nav.abierto ul{visibility:visible;opacity:1;transform:none}
  .js nav li{opacity:0;translate:0 10px;transition:opacity .3s,translate .4s}
  .js nav.abierto li{opacity:1;translate:0 0}
- .js nav.abierto li:nth-child(2){transition-delay:.05s}.js nav.abierto li:nth-child(3){transition-delay:.1s}.js nav.abierto li:nth-child(4){transition-delay:.15s}
+ .js nav.abierto li:nth-child(2){transition-delay:.05s}.js nav.abierto li:nth-child(3){transition-delay:.1s}.js nav.abierto li:nth-child(4){transition-delay:.15s}.js nav.abierto li:nth-child(5){transition-delay:.2s}.js nav.abierto li:nth-child(6){transition-delay:.25s}
  .js nav li+li{border-top:1px solid rgba(10,10,10,.1)}
  .js nav ul a{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:13px}
  .js nav ul a::after{content:"→";position:static;height:auto;background:none;transform:none;font-size:16px;color:var(--rosa-txt)}
+ .js nav li.ver{border-top:0;padding:8px 0 10px}
+ .js nav ul li.ver a{justify-content:center;gap:10px;min-height:52px;padding:0}
+ .js nav ul li.ver a::after{display:inline;color:var(--tinta)}
 }
 </style>
 </head>
@@ -283,10 +289,12 @@ h2 em,.hero h1 em{display:block!important}
   <b>Beauty Spa Color y Uñas</b>
   <button type="button" class="hamb" aria-expanded="false" aria-controls="menu"><span class="solo-lector">Menú</span><i></i></button>
   <ul id="menu">
-    <li><a href="https://makeyournailsgreatagain.mvmmaison.com/demo/" target="_blank" rel="noopener">La demo</a></li>
-    <li><a href="#porque">Por qué</a></li>
+    <li><a href="#quien">Quién soy</a></li>
+    <li><a href="#demo">Vuestra web</a></li>
+    <li><a href="#beneficios">Qué ganáis</a></li>
     <li><a href="#seguir">Precios</a></li>
     <li><a href="#hablamos">Hablamos</a></li>
+    <li class="ver"><a href="https://makeyournailsgreatagain.mvmmaison.com/demo/" target="_blank" rel="noopener">Ver la demo</a></li>
   </ul>
   <span class="progreso" aria-hidden="true"></span>
 </nav>
