@@ -101,37 +101,55 @@ function deslizable(zona,pieza,{anterior,siguiente,cerrar,base='',arriba=()=>tru
   zona.addEventListener('touchend',fin,{passive:true});zona.addEventListener('touchcancel',fin,{passive:true});
 }
 
-/* --- Ficha de servicio en ventana de cristal ---
-   Cada fila lleva su ficha oculta (.fila-det, editable en WordPress). Al pulsar la fila se muestra aquí. */
+/* --- Fichas de servicio en carrusel ---
+   Cada fila lleva su ficha oculta (.fila-det, editable en WordPress). Al pulsar una fila se abren todas las de su grupo
+   en tarjetas que se pasan en horizontal: dedo, trackpad, rueda, flechas o teclado. */
 (()=>{
   const items=[...document.querySelectorAll('.servicio')].filter(s=>s.querySelector('.fila-det'));
   if(!items.length)return;
   const veil=document.createElement('div');veil.className='veil';
   const glass=document.createElement('aside');glass.className='glass';
-  glass.setAttribute('role','dialog');glass.setAttribute('aria-modal','true');glass.setAttribute('aria-label','Detalle del servicio');
-  glass.innerHTML='<div class="g-nav"><button class="g-prev" aria-label="Servicio anterior">←</button><button class="g-next" aria-label="Servicio siguiente">→</button></div><button class="g-x" aria-label="Cerrar">✕</button><div class="g-in"></div>';
+  glass.setAttribute('role','dialog');glass.setAttribute('aria-modal','true');glass.setAttribute('aria-label','Detalle de los servicios');
+  glass.innerHTML='<button class="g-x" aria-label="Cerrar">✕</button><div class="g-pista"></div><div class="g-nav"><button class="g-prev" aria-label="Servicio anterior">←</button><span class="g-cuenta" aria-live="polite"></span><button class="g-next" aria-label="Servicio siguiente">→</button></div>';
   document.body.append(veil,glass);
-  const gin=glass.querySelector('.g-in'),cerrarBtn=glass.querySelector('.g-x');
+  const pista=glass.querySelector('.g-pista'),cerrarBtn=glass.querySelector('.g-x'),cuenta=glass.querySelector('.g-cuenta'),prev=glass.querySelector('.g-prev'),next=glass.querySelector('.g-next');
   let grupo=[],actual=0,origen=null;
   const n2=i=>String(i+1).padStart(2,'0');
-  const abre=(i)=>{
-    actual=(i+grupo.length)%grupo.length;const s=grupo[actual],d=s.querySelector('.fila-det');
-    const img=d.querySelector('img'),btn=d.querySelector('.wp-block-button a');
-    const titulo=s.querySelector('.fila h3').textContent.trim(),precio=s.querySelector('.pr').textContent.trim();
+  const tarjeta=(s,i)=>{
+    const d=s.querySelector('.fila-det'),img=d.querySelector('img'),btn=d.querySelector('.wp-block-button a');
+    const titulo=s.querySelector('.fila h3').textContent.trim().replace(/</g,'&lt;'),precio=s.querySelector('.pr').textContent.trim().replace(/</g,'&lt;');
     const inc=[...d.querySelectorAll('.d-inc li')].map(li=>'<li>'+li.innerHTML+'</li>').join('');
-    const g=(c)=>d.querySelector(c)?d.querySelector(c).innerHTML:'';
-    gin.className='g-in'+(img?'':' sin-foto');
-    gin.innerHTML='<div class="g-foto">'+(img?'<img src="'+(img.currentSrc||img.src)+'" alt="'+(img.alt||'').replace(/"/g,'&quot;')+'">':'')+'</div>'
-     +'<div class="g-txt"><div class="g-num">'+n2(actual)+' / '+n2(grupo.length-1)+'</div><h3>'+titulo.replace(/</g,'&lt;')+'</h3>'
+    const g=c=>d.querySelector(c)?d.querySelector(c).innerHTML:'';
+    return '<article class="g-card'+(img?'':' sin-foto')+'" aria-label="'+titulo.replace(/"/g,'&quot;')+'">'
+     +(img?'<div class="g-foto"><img src="'+img.src+'" alt="'+(img.alt||'').replace(/"/g,'&quot;')+'" loading="lazy" draggable="false"></div>':'')
+     +'<div class="g-txt"><div class="g-num">'+n2(i)+' / '+n2(grupo.length-1)+'</div><h3>'+titulo+'</h3>'
+     +'<div class="g-meta">'+(g('.d-dur')?'<div><b>'+g('.d-dur')+'</b><span>Duración</span></div>':'')+'<div><b>'+precio+'</b><span>Precio</span></div></div>'
      +'<p class="g-gancho">'+g('.d-gancho')+'</p>'
      +(inc?'<p class="g-lab">Qué incluye</p><ul>'+inc+'</ul>':'')
-     +(g('.d-ideal')?'<p class="g-lab">Ideal si…</p><p class="g-ideal">'+g('.d-ideal')+'</p>':'')
-     +'<div class="g-meta">'+(g('.d-dur')?'<div><b>'+g('.d-dur')+'</b><span>Duración</span></div>':'')+'<div><b>'+precio.replace(/</g,'&lt;')+'</b><span>Precio</span></div></div>'
-     +(btn?'<div class="g-acc"><a class="btn" href="'+btn.getAttribute('href')+'">'+btn.innerHTML+'</a></div>':'')+'</div>';
-    const f=gin.querySelector('.g-foto');f.getBoundingClientRect();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('ver')));
-    glass.scrollTop=0;glass.classList.add('on');veil.classList.add('on');document.documentElement.classList.add('modal-on');
-    cerrarBtn.focus({preventScroll:true});
+     +(g('.d-ideal')?'<p class="g-lab">Ideal si…</p><p class="g-ideal">'+g('.d-ideal')+'</p>':'')+'</div>'
+     +(btn?'<div class="g-acc"><a class="btn" href="'+btn.getAttribute('href')+'">'+btn.innerHTML+'</a></div>':'')+'</article>';
+  };
+  const cartas=()=>[...pista.children];
+  const marca=i=>{actual=i;cartas().forEach((c,k)=>c.classList.toggle('es-actual',k===i));cuenta.textContent=n2(i)+' / '+n2(grupo.length-1);prev.disabled=i===0;next.disabled=i===grupo.length-1};
+  const centro=c=>c.offsetLeft-(pista.clientWidth-c.offsetWidth)/2;
+  const ve=(i,suave=!reducido)=>{i=Math.max(0,Math.min(grupo.length-1,i));marca(i);pista.scrollTo({left:centro(cartas()[i]),behavior:suave?'smooth':'instant'})};
+  /* mientras se desliza, cada tarjeta gira, encoge y su foto se mueve a otro ritmo según lo lejos que esté del centro */
+  let cuadro=0;
+  const mueve=()=>{cuadro=0;const m=pista.scrollLeft+pista.clientWidth/2;
+    cartas().forEach(c=>{const d=Math.max(-1,Math.min(1,(c.offsetLeft+c.offsetWidth/2-m)/c.offsetWidth));c.style.setProperty('--d',reducido?0:d.toFixed(3));c.style.setProperty('--a',reducido?0:Math.abs(d).toFixed(3))})};
+  const pide=()=>{if(!cuadro)cuadro=requestAnimationFrame(mueve)};
+  let espera=0;
+  pista.addEventListener('scroll',()=>{pide();clearTimeout(espera);espera=setTimeout(()=>{
+    const m=pista.scrollLeft+pista.clientWidth/2;let mejor=0,dist=1e9;
+    cartas().forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<dist){dist=d;mejor=k}});
+    if(mejor!==actual)marca(mejor);
+  },90)},{passive:true});
+  const abre=i=>{
+    pista.innerHTML=grupo.map(tarjeta).join('');
+    glass.classList.add('on');veil.classList.add('on');document.documentElement.classList.add('modal-on');
+    ve(i,false);mueve();cerrarBtn.focus({preventScroll:true});
+    /* un empujón al abrir para que se note que se desliza */
+    pista.classList.remove('pista-asoma');void pista.offsetWidth;pista.classList.add('pista-asoma');
   };
   const cierra=()=>{glass.classList.remove('on');veil.classList.remove('on');document.documentElement.classList.remove('modal-on');if(origen){origen.focus({preventScroll:true});origen=null}};
   document.addEventListener('click',e=>{
@@ -141,11 +159,31 @@ function deslizable(zona,pieza,{anterior,siguiente,cerrar,base='',arriba=()=>tru
     grupo=[...s.parentElement.children].filter(x=>x.classList.contains('servicio')&&x.querySelector('.fila-det'));
     abre(grupo.indexOf(s));
   });
-  cerrarBtn.addEventListener('click',cierra);veil.addEventListener('click',cierra);
-  deslizable(glass,()=>glass,{anterior:()=>abre(actual-1),siguiente:()=>abre(actual+1),cerrar:cierra,base:'translate(-50%,-50%)',arriba:()=>glass.scrollTop<=0});
-  glass.querySelector('.g-prev').addEventListener('click',()=>abre(actual-1));
-  glass.querySelector('.g-next').addEventListener('click',()=>abre(actual+1));
-  addEventListener('keydown',e=>{if(!glass.classList.contains('on'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')abre(actual-1);if(e.key==='ArrowRight')abre(actual+1)});
+  cerrarBtn.addEventListener('click',cierra);
+  /* pulsar fuera de las tarjetas cierra; pulsar una vecina la trae al centro */
+  glass.addEventListener('click',e=>{
+    if(e.target===glass||e.target===pista){cierra();return}
+    const c=e.target.closest('.g-card');if(c&&!c.classList.contains('es-actual')){e.preventDefault();ve(cartas().indexOf(c))}
+  });
+  prev.addEventListener('click',()=>ve(actual-1));next.addEventListener('click',()=>ve(actual+1));
+  /* rueda del ratón: pasa tarjetas si no hay texto que desplazar */
+  let rueda=0;
+  glass.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const t=e.target.closest('.es-actual .g-txt');if(t&&t.scrollHeight>t.clientHeight+2)return;
+    e.preventDefault();if(Date.now()-rueda<350||Math.abs(e.deltaY)<8)return;rueda=Date.now();ve(actual+(e.deltaY>0?1:-1));
+  },{passive:false});
+  /* deslizar hacia abajo cierra */
+  let x0=0,y0=0,arriba=false;
+  glass.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;const t=e.target.closest('.g-txt');arriba=!t||t.scrollTop<=0},{passive:true});
+  glass.addEventListener('touchend',e=>{const t=e.changedTouches[0],dy=t.clientY-y0;if(arriba&&dy>110&&Math.abs(t.clientX-x0)<dy/2)cierra()},{passive:true});
+  addEventListener('keydown',e=>{if(!glass.classList.contains('on')||document.querySelector('dialog[open]'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')ve(actual-1);if(e.key==='ArrowRight')ve(actual+1)});
+  addEventListener('resize',()=>{if(glass.classList.contains('on')){ve(actual,false);mueve()}});
+  /* con ratón, la tarjeta del centro se inclina como las demás de la web */
+  if(raton&&!reducido){
+    pista.addEventListener('mousemove',e=>{const c=e.target.closest('.g-card.es-actual');if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(px*5)+'deg');c.style.setProperty('--rx',(-py*5)+'deg')});
+    pista.addEventListener('mouseout',e=>{const c=e.target.closest('.g-card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+  }
 })();
 
 /* --- Cabecera: blanca sobre fondos oscuros, negra sobre claros --- */
