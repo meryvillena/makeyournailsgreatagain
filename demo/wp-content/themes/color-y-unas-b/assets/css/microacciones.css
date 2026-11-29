@@ -37,6 +37,10 @@ h2.d{font-size:clamp(36px,6.4vw,96px)}
 .cur-ring.ver{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--rosa);border-color:var(--rosa);mix-blend-mode:normal}
 .cur-ring.ver span{opacity:1}
 @media (hover:hover) and (pointer:fine){html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:none}.cursor-on .cur-dot,.cursor-on .cur-ring{opacity:1}}
+/* Una ventana modal se pinta por encima del cursor propio: mientras haya una abierta, vuelve el del sistema */
+html.cursor-on:has(dialog:modal),html.cursor-on:has(dialog:modal) *{cursor:auto}
+html.cursor-on:has(dialog:modal) :is(button,a[href],button *,a[href] *){cursor:pointer}
+html.cursor-on:has(dialog:modal) :is(.cur-dot,.cur-ring){opacity:0}
 @media (hover:none),(pointer:coarse){.cur-dot,.cur-ring{display:none}}
 
 /* ============ 4. CABECERA ============ */

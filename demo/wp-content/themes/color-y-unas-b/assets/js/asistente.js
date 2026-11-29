@@ -43,9 +43,9 @@ function cyuAsistente( raiz ) {
 	function verAtajo() {
 		const zona = atajo === '' ? null : CAT[ atajo ];
 		return cabecera( zona ? 80 : 50, T.paso + ' ' + ( zona ? 2 : 1 ) + ' ' + T.de + ' 2', true )
-			+ '<div class="t-carta">' + ( zona ? titulo( 'Elige tu', 'tratamiento' ) + '<ul class="t-lista" aria-label="' + esc( zona.nombre ) + '">'
+			+ '<div class="t-carta">' + ( zona ? titulo( 'Elige', 'y reserva' ) + '<ul class="t-lista" aria-label="' + esc( zona.nombre ) + '">'
 				+ zona.servicios.map( s => enlace( s[ 0 ], s[ 1 ] ) ).join( '' ) + '</ul>'
-				: titulo( '¿De qué', 'zona?' ) + '<div class="t-filas">' + CAT.map( ( c, i ) => fila( esc( c.nombre ), 'data-zona="' + i + '"' ) ).join( '' ) + '</div>' )
+				: titulo( '¿Qué tipo de servicio', 'buscas?' ) + '<div class="t-filas">' + CAT.map( ( c, i ) => fila( esc( c.nombre ), 'data-zona="' + i + '"' ) ).join( '' ) + '</div>' )
 			+ '</div>';
 	}
 

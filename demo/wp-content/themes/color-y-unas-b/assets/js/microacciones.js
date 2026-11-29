@@ -282,7 +282,7 @@ addEventListener('resize',()=>{const o=document.getElementById('overlay'),b=docu
     e.preventDefault();e.stopPropagation();
     const h=a.getAttribute('href'),wa=h.startsWith('#whatsapp'),torrent=h.includes('torrent');
     dlg.querySelector('.redir-t').innerHTML=wa?'Aquí se abriría <em>WhatsApp</em>':'Aquí se abriría <em>Booksy</em>';
-    dlg.querySelector('.redir-tx').textContent='Esto es una demo. En vuestra web, este botón lleva '+(wa?'al WhatsApp del salón':'a vuestra agenda de Booksy'+(torrent?' de Torrent':'')+' para elegir día y hora')+'.';
+    dlg.querySelector('.redir-tx').textContent='Esto es una demo. En la web del salón, este botón abrirá '+(wa?'el WhatsApp del salón':'Booksy'+(torrent?' de Torrent':'')+' para elegir día y hora')+'.';
     if(!dlg.open)dlg.showModal();
   },true);
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
