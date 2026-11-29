@@ -160,7 +160,8 @@ function cyuAsistente( raiz ) {
 	seccion.addEventListener( 'click', () => cerrar( false ) );
 	new IntersectionObserver( es => { enVista = es[ 0 ].isIntersecting; if ( enVista && ( ! card.hidden || decidida === false && scrollY > 4 ) ) cerrar( false ); }, { threshold: .15 } ).observe( seccion.closest( 'section' ) );
 
-	if ( leer() ) { decidida = true; return; }
+	/* en móvil no sale solo: se abre con «¿Te ayudo a elegir?» */
+	if ( leer() || matchMedia( '(max-width:760px)' ).matches ) { decidida = true; return; }
 	const alBajar = () => { if ( scrollY <= 4 ) return; removeEventListener( 'scroll', alBajar ); if ( ! decidida && ! enVista && location.hash !== '#asistente' ) abrir( false ); };
 	addEventListener( 'scroll', alBajar, { passive: true } );
 } )();

@@ -85,7 +85,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 .skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
 /*# sourceURL=/wp-includes/css/wp-block-template-skip-link.min.css */
 </style>
-<link rel='stylesheet' id='cyu-micro-css' href='/demo/wp-content/themes/color-y-unas-b/assets/css/microacciones.css?ver=0.2.9' media='all' />
+<link rel='stylesheet' id='cyu-micro-css' href='/demo/wp-content/themes/color-y-unas-b/assets/css/microacciones.css?ver=0.3.0' media='all' />
 <meta name="generator" content="WordPress 7.1.5" />
 </head>
 
@@ -111,6 +111,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
   <a href="/demo/#opiniones"><span class="on">03</span><span class="ot">Opiniones</span><span class="oa">→</span></a>
   <a href="/demo/contacto/"><span class="on">04</span><span class="ot">Contacto</span><span class="oa">→</span></a>
   <a href="#reservar-booksy"><span class="on">05</span><span class="ot">Reservar</span><span class="oa">→</span></a>
+<a class="sub volver-menu" href="/"><span class="on">←</span><span class="ot">Volver a la propuesta</span><span class="oa">→</span></a>
 </nav>
 
 </div>
@@ -704,7 +705,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 </footer>
 </div>
 
-<script data-wp-strategy="defer" defer id="cyu-micro-js" src="/demo/wp-content/themes/color-y-unas-b/assets/js/microacciones.js?ver=0.2.9"></script>
+<script data-wp-strategy="defer" defer id="cyu-micro-js" src="/demo/wp-content/themes/color-y-unas-b/assets/js/microacciones.js?ver=0.3.0"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"/demo/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
 </script>
@@ -716,7 +717,8 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 <style>.volver-propuesta{position:fixed;left:14px;bottom:14px;z-index:45;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:rgba(250,247,249,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#0A0A0A!important;font:500 12px Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 2px 10px rgba(10,10,10,.12);opacity:.75;transition:opacity .25s,background .25s}
 .volver-propuesta::after{content:'';position:absolute;inset:-7px -4px}
 .volver-propuesta:hover,.volver-propuesta:focus-visible{opacity:1;background:#fff}
-@media (max-width:760px){.volver-propuesta{left:12px;bottom:calc(74px + env(safe-area-inset-bottom))}}
+.overlay .volver-menu{display:none}
+@media (max-width:760px){.volver-propuesta{display:none}.overlay .volver-menu{display:flex}}
 @media (prefers-reduced-motion:reduce){.volver-propuesta{transition:none}}</style>
 <a class="volver-propuesta" href="/" aria-label="Volver a la propuesta">← Propuesta</a>
 </body>

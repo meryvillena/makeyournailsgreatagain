@@ -783,3 +783,27 @@ body.con-dock{padding-bottom:80px}
 .g-foto{flex:0 0 36%;margin:10px 10px 0}
 .g-txt{padding:12px 18px 6px}.g-txt h3{font-size:22px;margin:6px 0 8px}.g-meta b{font-size:17px}.g-gancho{font-size:19px}.g-txt li,.g-ideal{font-size:14.5px}.g-acc{padding:8px 18px 14px}}
 @media (prefers-reduced-motion:reduce){.g-card,.g-card *{animation:none!important;transition:none!important}.g-foto{clip-path:none}.g-foto img{scale:1;translate:0 0}}
+
+/* ============ MÓVIL (29-nov, probado en iPhone) ============ */
+.hero-fotos .lead-movil,.hero-puntos{display:none}
+@media(max-width:760px){
+/* portada: titular, una línea y una foto grande con las otras asomando */
+.hero.hero-fotos{padding-bottom:calc(84px + env(safe-area-inset-bottom));gap:10px}
+.hero-fotos .eyebrow,.hero-fotos .hero-btns,.hero-fotos p.lead:not(.lead-movil){display:none}
+.hero-fotos .lead-movil{display:block;font-size:16px}
+.hero-fotos .foto-portada{min-height:300px}
+.hero-fotos .foto-portada .wrap{padding-inline:0;display:flex;flex-direction:column;gap:10px;max-width:none}
+.hero-fotos .ventana-doble{display:flex;flex:1;min-height:0;height:auto;gap:12px;padding:0 13%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.hero-fotos .ventana-doble::-webkit-scrollbar{display:none}
+.hero-fotos .ventana-doble .ventana,.hero-fotos .ventana-doble .ventana:nth-child(2),.hero-fotos .ventana-doble .ventana.ventana-centro{flex:0 0 100%;height:100%;scroll-snap-align:center;box-shadow:none;border-radius:999px 999px 24px 24px}
+.hero-puntos{display:flex;justify-content:center;gap:6px}
+.hero-puntos i{width:6px;height:6px;border-radius:99px;background:rgba(10,10,10,.2);transition:width .3s,background .3s}
+.hero-puntos i.on{width:18px;background:var(--rosa)}
+/* cabecera con fondo de cristal al moverse, para que no se mezcle con el texto */
+header.bajada{background:rgba(250,247,249,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header.bajada.on-dark{background:rgba(10,10,10,.82)}
+body:has(#overlay.open) header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* tiras de texto a menos de la mitad */
+.cintas-g .marquee span{font-size:21px}
+.sec-cintas{padding:24px 0 8px}
+}

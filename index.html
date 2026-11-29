@@ -255,6 +255,25 @@ h2 em,.hero h1 em{display:block!important}
 .aviso h3{font:400 clamp(21px,2.6vw,32px)/1.15 Archivo,sans-serif;text-transform:uppercase;margin-bottom:12px}
 .aviso p{max-width:70ch}
 @media print{.aviso{background:#fff;color:#000}}
+/* menú hamburguesa en móvil: se despliega como una tarjeta de cristal */
+.hamb{display:none}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:700px){
+ .js nav{flex-wrap:nowrap;justify-content:space-between;padding:8px 16px}
+ .js nav b{font-size:13px}
+ .js .hamb{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;color:var(--tinta);cursor:pointer}
+ .hamb i,.hamb i::before,.hamb i::after{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s,top .35s,background .2s}
+ .hamb i{position:relative}.hamb i::before,.hamb i::after{content:"";position:absolute;left:0}.hamb i::before{top:-7px}.hamb i::after{top:7px}
+ .hamb[aria-expanded=true] i{background:transparent}.hamb[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}.hamb[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+ .js nav ul{position:absolute;top:calc(100% + 8px);left:12px;right:12px;display:block;padding:8px 20px;border-radius:26px;background:linear-gradient(160deg,#ffecf6,#faf7f9 60%);box-shadow:0 24px 60px rgba(10,10,10,.22);visibility:hidden;opacity:0;transform:translateY(-14px) scale(.94);transform-origin:top right;transition:opacity .25s,transform .45s cubic-bezier(.2,1.4,.4,1),visibility .45s}
+ .js nav.abierto ul{visibility:visible;opacity:1;transform:none}
+ .js nav li{opacity:0;translate:0 10px;transition:opacity .3s,translate .4s}
+ .js nav.abierto li{opacity:1;translate:0 0}
+ .js nav.abierto li:nth-child(2){transition-delay:.05s}.js nav.abierto li:nth-child(3){transition-delay:.1s}.js nav.abierto li:nth-child(4){transition-delay:.15s}
+ .js nav li+li{border-top:1px solid rgba(10,10,10,.1)}
+ .js nav ul a{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:13px}
+ .js nav ul a::after{content:"→";position:static;height:auto;background:none;transform:none;font-size:16px;color:var(--rosa-txt)}
+}
 </style>
 </head>
 <body>
@@ -262,7 +281,8 @@ h2 em,.hero h1 em{display:block!important}
 <div class="punto" aria-hidden="true"></div><div class="anillo" aria-hidden="true"></div>
 <nav aria-label="Secciones">
   <b>Beauty Spa Color y Uñas</b>
-  <ul>
+  <button type="button" class="hamb" aria-expanded="false" aria-controls="menu"><span class="solo-lector">Menú</span><i></i></button>
+  <ul id="menu">
     <li><a href="https://makeyournailsgreatagain.mvmmaison.com/demo/" target="_blank" rel="noopener">La demo</a></li>
     <li><a href="#porque">Por qué</a></li>
     <li><a href="#seguir">Precios</a></li>
@@ -485,6 +505,13 @@ const $=(q,e=document)=>e.querySelector(q), $$=(q,e=document)=>[...e.querySelect
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fino=matchMedia('(pointer:fine)').matches;
 const ancho=matchMedia('(min-width:900px) and (min-height:560px)');
+
+// menú de móvil
+const navM=$('nav'), hamb=$('.hamb');
+const abreMenu=v=>{navM.classList.toggle('abierto',v);hamb.setAttribute('aria-expanded',v)};
+hamb.addEventListener('click',()=>abreMenu(!navM.classList.contains('abierto')));
+document.addEventListener('click',e=>{if(!navM.contains(e.target)||e.target.closest('#menu a'))abreMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navM.classList.contains('abierto')){abreMenu(false);hamb.focus()}});
 
 // aparición al hacer scroll
 $$('section h2,.intro,.bloque,.cifras p,details,.galeria figure').forEach(e=>{if(!e.closest('.hero')&&!e.closest('.pista'))e.classList.add('r')});
