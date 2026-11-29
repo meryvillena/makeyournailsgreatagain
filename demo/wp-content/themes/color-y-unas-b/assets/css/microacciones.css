@@ -116,7 +116,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;height:68px;color:#fff;mix-ble
 .fila:hover{color:var(--rosa);border-top-color:var(--rosa);padding-left:18px;padding-right:18px}
 .fila:hover h3 small{color:#fff}
 .fila:hover .ar{transform:translateX(8px)}
-.lista-nota{margin-top:26px;color:var(--txt-suave);font-size:15px}
+.lista-nota{margin:-32px 0 28px;color:var(--txt-suave);font-size:15px}
 .lista-nota a{color:#fff}
 @media (max-width:640px){.fila{grid-template-columns:34px 1fr auto;gap:12px}.fila .ar{display:none}}
 

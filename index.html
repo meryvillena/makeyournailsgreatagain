@@ -84,6 +84,9 @@ details[open] summary::after{content:"–"}
 .cifras b{display:block;font:400 clamp(28px,4vw,44px)/1.1 Archivo,sans-serif}
 .cifras p>span{font-size:15px;color:var(--gris)}
 .bloque.primero{margin-top:0}
+.vista{max-width:900px}.vista .marco{margin-bottom:24px}.vista img{display:block;width:100%;height:auto}
+#beneficios .intro{margin-bottom:40px}
+.limite{margin-top:16px;max-width:68ch;font-weight:600}
 .bloque h3.lema{font:400 clamp(24px,3.5vw,36px)/1.15 Archivo,sans-serif;text-transform:uppercase}
 .bloque .nota{margin-top:8px}
 #capturas{margin-top:48px;scroll-margin-top:24px}
@@ -422,7 +425,11 @@ details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underl
 <section id="demo" class="negro">
   <div class="w">
     <h2>Así podría ser <em>vuestra web</em></h2>
-    <div class="bloque primero">
+    <div class="vista">
+      <div class="marco"><img src="img/portada.jpg?v=3" width="1440" height="900" alt="La demo: portada con el lema y tres fotos"></div>
+      <a class="btn p" href="https://makeyournailsgreatagain.mvmmaison.com/demo/" target="_blank" rel="noopener">Ver la demo</a>
+    </div>
+    <div class="bloque">
       <h3>Una propuesta en negro y rosa</h3>
       <p>Negro y rosa, con mucho contraste para destacar vuestros servicios, las fotos y los botones de reserva</p>
     </div>
@@ -444,7 +451,6 @@ details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underl
         <li><strong>Contacto:</strong> los dos salones, cada uno con sus datos y su mapa</li>
         <li><strong>Móvil:</strong> el diseño adaptado a la pantalla pequeña</li>
       </ul>
-      <a class="btn p" href="https://makeyournailsgreatagain.mvmmaison.com/demo/" target="_blank" rel="noopener">Ver la demo</a>
       <details>
         <summary>Cómo se gestionaría la web</summary>
         <div class="dentro">
@@ -457,24 +463,14 @@ details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underl
     </div>
   </section>
 
-<section id="porque">
-  <div class="w">
-    <h2>Pensada para quien va a <em>reservar</em></h2>
-    <ul class="tarjetas">
-      <li class="r"><img src="img/ficha.jpg?v=2" width="1200" height="750" alt="Ficha de manicura semipermanente con duración y precio"><p class="tit">Elegir sabiendo el precio</p><p>Cada servicio de la demo tiene su precio a la vista y una ficha para conocerlo mejor</p></li>
-      <li class="r"><img src="img/menu-laser.jpg" width="760" height="250" alt="Menú Estética desplegado con Depilación láser"><p class="tit">Encontrar el láser fácilmente</p><p>Tiene su propia página y aparece por su nombre dentro de Estética, en el menú</p></li>
-      <li class="r"><img src="img/asistente.jpg?v=2" width="1200" height="750" alt="Primera pregunta del test para elegir servicio"><p class="tit">Recibir ayuda para elegir</p><p>Unas preguntas orientan a quien no sabe qué servicio pedir. No se guardan sus respuestas</p></li>
-    </ul>
-  </div>
-</section>
-
 <section id="beneficios" class="rosa">
   <div class="w">
-    <h2>Una web pensada para <em>vuestras clientas</em></h2>
+    <h2>Pensada para quien va a <em>reservar</em></h2>
+    <p class="intro">Las valoraciones acompañan a los servicios para que quien todavía no os conoce pueda leer lo que cuentan otras clientas</p>
     <ul class="tarjetas">
-      <li class="r"><p>Facilitar la reserva</p><p>Los servicios, precios y accesos a reservar ayudan a resolver dudas antes de pedir cita</p></li>
-      <li class="r"><p>Dar a conocer más servicios</p><p>Quien llega buscando una manicura también puede descubrir vuestros tratamientos de estética</p></li>
-      <li class="r"><p>Mostrar vuestra buena reputación</p><p>Las valoraciones acompañan a los servicios para que quien todavía no os conoce pueda leer lo que cuentan otras clientas</p></li>
+      <li class="r"><img src="img/ficha.jpg?v=2" width="1200" height="750" alt="Ficha de manicura semipermanente con duración y precio"><p class="tit">Elegir sabiendo el precio</p><p>Cada servicio de la demo tiene su precio a la vista y una ficha para resolver dudas antes de pedir cita</p></li>
+      <li class="r"><img src="img/menu-laser.jpg" width="760" height="250" alt="Menú Estética desplegado con Depilación láser"><p class="tit">Encontrar el láser fácilmente</p><p>Tiene su propia página y aparece por su nombre dentro de Estética, en el menú. Quien llega por una manicura también puede descubrir vuestros tratamientos</p></li>
+      <li class="r"><img src="img/asistente.jpg?v=2" width="1200" height="750" alt="Primera pregunta del test para elegir servicio"><p class="tit">Recibir ayuda para elegir</p><p>Unas preguntas orientan a quien no sabe qué servicio pedir. No se guardan sus respuestas</p></li>
     </ul>
   </div>
 </section>
@@ -545,6 +541,7 @@ details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underl
         <tr><th scope="row">Permanencia</th><td>No</td><td>3 meses</td><td>3 meses</td></tr>
       </tbody>
     </table>
+    <p class="limite">Hasta 3 cambios pequeños al mes, con un máximo de 1 hora mensual entre estos y la actualización de promociones</p>
     <p class="iva">Todos los precios se indican sin IVA</p>
 
     <details class="claro">
