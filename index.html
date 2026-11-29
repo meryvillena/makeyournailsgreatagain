@@ -241,12 +241,11 @@ h2 em,.hero h1 em{display:block!important}
 .flota{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .flota a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:translate .25s cubic-bezier(.2,.8,.2,1),scale .15s}
 .flota a:active{scale:.96}
-.flota .ver{background:var(--rosa);color:var(--tinta);border:2px solid var(--tinta)}
-.flota .wa{background:var(--tinta);color:#fff;border:2px solid #fff}
+.flota .ver{background:var(--rosa);color:var(--tinta)}
+.flota .wa{background:var(--tinta);color:#fff}
 @media (max-width:700px){
  .flota{left:0;right:0;bottom:0;flex-direction:row;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,250,250,.94);border-top:1px solid var(--linea)}
  .flota a{flex:1;min-height:48px;padding:0 10px;box-shadow:none}
- .flota .wa{border-color:var(--tinta)}
  footer{padding-bottom:110px}
  .hero{min-height:calc(100svh - 160px)}
 }
@@ -283,6 +282,22 @@ nav .ver a:hover{background:var(--tinta);color:#fff}
 .permiso{margin-top:64px;padding-top:24px;border-top:1px solid rgba(10,10,10,.25);max-width:60ch;font-size:15px}
 .permiso h3{font-size:15px;margin-bottom:6px}
 #demo .bloque details{margin-top:32px}
+/* sin bordes en cajas ni botones (Mery, 29-nov) */
+.pila li,.tarjetas li,.oferta,.marco,.movil .marco{border:0}
+.pila li:first-child{background:#fff;box-shadow:0 18px 50px rgba(10,10,10,.1)}
+.pila li{box-shadow:0 -6px 30px rgba(10,10,10,.08)}
+.tarjetas li{box-shadow:0 12px 36px rgba(10,10,10,.09)}
+.oferta{background:rgba(255,255,255,.07)}
+.oferta:hover{background:rgba(255,45,171,.16)}
+.flota a{border:0}
+/* aviso plegado, con su triángulo */
+details.aviso{border:0;padding:12px 28px}
+details.aviso summary{gap:16px;min-height:72px}
+details.aviso summary span{flex:1;font:400 clamp(17px,2.4vw,28px)/1.2 Archivo,sans-serif;text-transform:uppercase}
+details.aviso .peligro{flex:none;margin:0;width:40px;height:37px}
+details.aviso summary::after{flex:none}
+details.aviso .dentro{padding-bottom:16px}
+details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underline-offset:4px;display:inline-block;padding:6px 0}
 </style>
 </head>
 <body>
@@ -348,14 +363,25 @@ nav .ver a:hover{background:var(--tinta);color:#fff}
       <p>En la demo, cada servicio tiene su precio y una ficha para conocerlo mejor antes de reservar</p>
       <div class="par">
         <figure><figcaption>Hoy</figcaption><div class="marco"><img src="img/hoy-unas.jpg" width="1200" height="625" alt="Vuestra página de uñas: servicios sin precio"></div></figure>
-        <figure class="luego"><figcaption>Así podría ser</figcaption><div class="marco"><img src="img/unas.jpg" width="1200" height="750" alt="La demo: servicios de uñas con su precio"></div></figure>
+        <figure class="luego"><figcaption>Así podría ser</figcaption><div class="marco"><img src="img/unas.jpg?v=2" width="1200" height="750" alt="La demo: servicios de uñas con su precio"></div></figure>
       </div>
     </div>
-    <div class="aviso">
-      <svg class="peligro" viewBox="0 0 48 44" width="52" height="48" aria-hidden="true"><path d="M24 3 45 40H3Z" fill="#FF2DAB" stroke="#FF2DAB" stroke-width="5" stroke-linejoin="round"/><path d="M24 16v11" stroke="#0A0A0A" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="2.8" fill="#0A0A0A"/></svg>
-      <h3>Algo que conviene revisar cuanto antes</h3>
-      <p>Durante la revisión encontré artículos de casino y apuestas publicados en vuestra web. No aparecen en el menú, por lo que es fácil que pasen desapercibidos. Si no los habéis autorizado, pedid a quien gestione la web que compruebe cómo han llegado ahí y revise su seguridad. Conviene hacerlo sigáis o no adelante con esta propuesta</p>
-    </div>
+    <details class="aviso">
+      <summary><svg class="peligro" viewBox="0 0 48 44" width="52" height="48" aria-hidden="true"><path d="M24 3 45 40H3Z" fill="#FF2DAB" stroke="#FF2DAB" stroke-width="5" stroke-linejoin="round"/><path d="M24 16v11" stroke="#0A0A0A" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="2.8" fill="#0A0A0A"/></svg><span>Algo que conviene revisar cuanto antes</span></summary>
+      <div class="dentro">
+        <p>Durante la revisión encontré artículos de casino y apuestas publicados en vuestra web. No aparecen en el menú, por lo que es fácil que pasen desapercibidos. Si no los habéis autorizado, pedid a quien gestione la web que compruebe cómo han llegado ahí y revise su seguridad. Conviene hacerlo sigáis o no adelante con esta propuesta</p>
+        <p class="sep">Para que lo encontréis rápido (comprobado el 29 de noviembre):</p>
+        <ul class="lista">
+          <li><a href="https://beautyspasalon.es/post-sitemap.xml" target="_blank" rel="nofollow noopener noreferrer">Listado de páginas de casino en español</a></li>
+          <li><a href="https://beautyspasalon.es/wp-sitemap-posts-post-1.xml" target="_blank" rel="nofollow noopener noreferrer">Listado de entradas publicadas</a></li>
+          <li><a href="https://beautyspasalon.es/es/mejores-sitios-casino/777-casino-opiniones.html" target="_blank" rel="nofollow noopener noreferrer">Ejemplo: «777 casino opiniones»</a></li>
+          <li><a href="https://beautyspasalon.es/es/mejores-sitios-casino/888-casino-opiniones.html" target="_blank" rel="nofollow noopener noreferrer">Ejemplo: «888 casino opiniones»</a></li>
+          <li><a href="https://beautyspasalon.es/best-mobile-casino-apps-uk-reviewed-what-british-players-should-know/" target="_blank" rel="nofollow noopener noreferrer">Ejemplo en inglés: apps de casino</a></li>
+          <li><a href="https://beautyspasalon.es/mobilni-casino-v-cr-vyhody-a-nevyhody/" target="_blank" rel="nofollow noopener noreferrer">Ejemplo en checo: casino móvil</a></li>
+        </ul>
+        <p class="sep">Estas direcciones llevan a las páginas ajenas: es mejor pasárselas a quien os gestione la web que navegar por ellas</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -401,9 +427,9 @@ nav .ver a:hover{background:var(--tinta);color:#fff}
   <div class="w">
     <h2>Pensada para quien va a <em>reservar</em></h2>
     <ul class="tarjetas">
-      <li class="r"><img src="img/ficha.jpg" width="1200" height="750" alt="Ficha de manicura semipermanente con duración y precio"><p class="tit">Elegir sabiendo el precio</p><p>Cada servicio de la demo tiene su precio a la vista y una ficha para conocerlo mejor</p></li>
+      <li class="r"><img src="img/ficha.jpg?v=2" width="1200" height="750" alt="Ficha de manicura semipermanente con duración y precio"><p class="tit">Elegir sabiendo el precio</p><p>Cada servicio de la demo tiene su precio a la vista y una ficha para conocerlo mejor</p></li>
       <li class="r"><img src="img/menu-laser.jpg" width="760" height="250" alt="Menú Estética desplegado con Depilación láser"><p class="tit">Encontrar el láser fácilmente</p><p>Tiene su propia página y aparece por su nombre dentro de Estética, en el menú</p></li>
-      <li class="r"><img src="img/asistente.jpg" width="1200" height="750" alt="Primera pregunta del test para elegir servicio"><p class="tit">Recibir ayuda para elegir</p><p>Unas preguntas orientan a quien no sabe qué servicio pedir. No se guardan sus respuestas</p></li>
+      <li class="r"><img src="img/asistente.jpg?v=2" width="1200" height="750" alt="Primera pregunta del test para elegir servicio"><p class="tit">Recibir ayuda para elegir</p><p>Unas preguntas orientan a quien no sabe qué servicio pedir. No se guardan sus respuestas</p></li>
     </ul>
   </div>
 </section>
