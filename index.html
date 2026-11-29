@@ -298,6 +298,39 @@ details.aviso .peligro{flex:none;margin:0;width:40px;height:37px}
 details.aviso summary::after{flex:none}
 details.aviso .dentro{padding-bottom:16px}
 details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underline-offset:4px;display:inline-block;padding:6px 0}
+/* precios: tabla comparativa sobre claro, con el importe como protagonista */
+.precios h3{margin:56px 0 20px}
+.webs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.web{padding:28px;border-radius:24px;background:#fff;box-shadow:0 12px 36px rgba(10,10,10,.09)}
+.web.destacada{background:var(--rosa)}
+.importe{font:400 clamp(34px,7vw,84px)/1 Archivo,sans-serif;white-space:nowrap}
+.importe small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.web:not(:has(small)) .importe{padding-top:18px}
+.que{margin-top:14px;font-size:15px;line-height:1.45}
+.incluye{margin-top:16px;font-size:15px;max-width:70ch}
+.planes{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:15px}
+.planes thead td{width:34%}
+.planes thead th{padding:20px 6px;vertical-align:bottom;border-radius:20px 20px 0 0}
+.planes .nom{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:3em}
+.planes b{display:block;margin-top:8px;font:400 clamp(24px,5.2vw,60px)/1 Archivo,sans-serif;white-space:nowrap}
+.planes i{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--gris)}
+.planes thead th.b{background:var(--rosa)}.planes th.b i{color:var(--tinta)}
+.planes tbody th{text-align:left;font-weight:500;padding:14px 8px 14px 0;line-height:1.35}
+.planes tbody td{text-align:center;padding:14px 4px;font-weight:600}
+.planes tbody tr>*{border-top:1px solid var(--linea)}
+.planes tbody td:nth-child(3){background:#FFE3F3}
+.planes tbody tr:last-child td:nth-child(3){border-radius:0 0 20px 20px}
+.planes .si{color:var(--rosa-txt);font-size:22px;line-height:1}
+.planes .no{color:var(--gris);font-weight:400}
+.iva{margin:14px 0 24px;font-size:13px;color:var(--gris)}
+@media (max-width:700px){
+ .web{padding:18px 14px}
+ .planes{font-size:12.5px}.planes thead td{width:37%}
+ .planes thead th{padding:14px 2px}
+ .planes .nom{font-size:8.5px;letter-spacing:-.01em;min-height:3.9em}
+ .planes b{font-size:clamp(20px,6vw,28px)}.planes i{font-size:11px}
+ .planes tbody td{font-size:11.5px}.planes .si{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -477,33 +510,56 @@ details.aviso a{color:var(--papel);text-decoration-color:var(--rosa);text-underl
   </div>
 </section>
 
-<section id="seguir" class="negro osc">
+<section id="seguir" class="precios">
   <div class="w">
     <h2>Hacedla <em>vuestra</em></h2>
-    <p class="intro">Podemos partir de esta demo o diseñar otra web desde cero, según lo que necesitéis. Después, podéis llevarla vosotras o contar conmigo para mantenerla. El mantenimiento es opcional</p>
-    <details>
-      <summary>Ver precios y condiciones</summary>
+    <p class="intro">Podemos partir de esta demo o diseñar otra web desde cero. El mantenimiento es opcional</p>
+
+    <h3>La web</h3>
+    <div class="webs">
+      <div class="web destacada"><p class="importe">960 €</p><p class="que">La web de la demo, con vuestras fotos y datos reales</p></div>
+      <div class="web"><p class="importe"><small>desde</small> 1.200 €</p><p class="que">Un diseño nuevo, sin comprar la demo. Acordamos enfoque y precio antes de empezar</p></div>
+    </div>
+    <p class="incluye">Las dos incluyen instalación, medición de visitas y clics, guía de uso, una sesión de explicación y 30 días para corregir fallos</p>
+
+    <h3>Después, el mantenimiento</h3>
+    <table class="planes">
+      <thead><tr><td></td>
+        <th scope="col"><span class="nom">A · Bajo demanda</span><b>40 €</b><i>por hora</i></th>
+        <th scope="col" class="b"><span class="nom">B ·<br>Mantenimiento</span><b>79 €</b><i>al mes</i></th>
+        <th scope="col"><span class="nom">C · Con SEO local</span><b>179 €</b><i>al mes</i></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Cambios en la web</th><td>Por horas</td><td>3 al mes</td><td>3 al mes</td></tr>
+        <tr><th scope="row">Actualizar las promociones, 1 al mes</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Copias de seguridad y actualizaciones</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Revisar que la web y los botones funcionan</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Informe mensual</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Enlace y código QR para pedir reseñas</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Cuidar la ficha de Google de los dos salones</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">SEO local y textos de 1 página al mes</th><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="no"><span aria-hidden="true">–</span><span class="solo-lector">No incluido</span></td><td class="si"><span aria-hidden="true">✓</span><span class="solo-lector">Incluido</span></td></tr>
+        <tr><th scope="row">Permanencia</th><td>No</td><td>3 meses</td><td>3 meses</td></tr>
+      </tbody>
+    </table>
+    <p class="iva">Todos los precios se indican sin IVA</p>
+
+    <details class="claro">
+      <summary>Qué incluye cada opción</summary>
       <div class="dentro">
-        <p>Todos los precios se indican sin IVA</p>
-        <h3>La web</h3>
-        <div class="ofertas">
-          <div class="oferta"><strong>La web que habéis visto en la demo, adaptada con vuestras fotos y datos reales:</strong> 960 €</div>
-          <div class="oferta"><strong>Un diseño nuevo, sin comprar la demo:</strong> desde 1.200 €. Si preferís un diseño nuevo, me contáis qué buscáis y acordamos el enfoque y el precio antes de empezar</div>
-        </div>
-        <p class="sep">Las dos opciones incluyen instalación, medición de visitas y clics, guía de uso, una sesión de explicación y 30 días para corregir fallos.</p>
-        <h3>Después, el mantenimiento</h3>
-        <div class="ofertas">
-<div class="oferta"><p><strong>A · Bajo demanda · 40 €/hora</strong><br>Sin cuota mensual. Vosotras lleváis la web y me pedís los cambios que necesitéis, con un mínimo de media hora</p></div>
-<div class="oferta"><p><strong>B · Mantenimiento · 79 €/mes</strong></p>
+        <p><strong>A.</strong> Sin cuota mensual. Vosotras lleváis la web y me pedís los cambios que necesitéis, con un mínimo de media hora</p>
+        <p class="sep"><strong>B.</strong></p>
         <ul>
           <li>Copias de seguridad, actualizaciones y revisión de que la web y los botones funcionan</li>
           <li>Una actualización de promociones (texto, precio y foto) y hasta 3 cambios pequeños al mes (máximo 1 hora entre todos)</li>
           <li>Informe mensual: visitas; clics en reservar, WhatsApp y teléfono; búsquedas en Google; velocidad; errores; ficha de Google (si me dais acceso) y propuestas para el mes siguiente</li>
           <li>Al empezar, una vez: enlace, código QR y mensaje para pedir reseñas en Google, pensados para enviar a todas vuestras clientas, sin ofrecer nada a cambio</li>
-        </ul></div>
-<div class="oferta"><p><strong>C · Mantenimiento y SEO local · 179 €/mes</strong><br>Todo lo de B, y además SEO local básico (el trabajo para que os encuentren en las búsquedas de vuestra zona): cuidado de la ficha de Google de los dos salones (si me dais acceso), revisión de búsquedas y mejora de los títulos y textos de una página al mes.</p></div>
-</div>
-        <h3>Condiciones</h3>
+        </ul>
+        <p class="sep"><strong>C.</strong> Todo lo de B y además SEO local básico (el trabajo para que os encuentren en las búsquedas de vuestra zona): cuidado de la ficha de Google de los dos salones (si me dais acceso), revisión de búsquedas y mejora de los títulos y textos de una página al mes</p>
+      </div>
+    </details>
+    <details class="claro">
+      <summary>Condiciones</summary>
+      <div class="dentro">
         <ul class="lista">
           <li>El mantenimiento es solo para webs hechas por mí.</li>
           <li>En las opciones B y C, hago los cambios en un máximo de 3 días laborables. Los que no se utilizan no se acumulan</li>
