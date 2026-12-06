@@ -136,6 +136,7 @@ nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
 .negro .btn.p:hover{background:#fff;border-color:#fff}
 .cifras{gap:24px 80px;margin-bottom:48px}
 .cifras b{font-size:clamp(30px,4vw,48px)}
+.cifras .cuenta{font-variant-numeric:tabular-nums}
 .cifras .num{display:block;font-size:clamp(96px,17vw,220px);line-height:.95;color:var(--rosa);font-variant-numeric:tabular-nums}
 .pila{list-style:none;counter-reset:op}
 .pila li{counter-increment:op;position:sticky;top:calc(96px + var(--i)*22px);min-height:230px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-content:center;padding:40px;margin-bottom:28px;border-radius:24px;border:1.5px solid var(--tinta);background:#fff;box-shadow:0 -12px 40px rgba(0,0,0,.07)}
@@ -379,8 +380,8 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
   <div class="w">
     <h2>Tenéis mucho <em>que enseñar</em></h2>
     <div class="cifras">
-      <p><b><span class="num" data-n="4,8">4,8</span> en Google</b><span>693 reseñas (Hortaleza)</span></p>
-      <p><b><span class="num" data-n="4,9">4,9</span> en Booksy</b><span>225 reseñas (Hortaleza)</span></p>
+      <p><b><span class="num" data-n="4,8">4,8</span> en Google</b><span><span class="cuenta" data-n="693">693</span> reseñas (Hortaleza)</span></p>
+      <p><b><span class="num" data-n="4,9">4,9</span> en Booksy</b><span><span class="cuenta" data-n="225">225</span> reseñas (Hortaleza)</span></p>
     </div>
     <p class="intro">Son opiniones que dan confianza a quien todavía no os conoce. La propuesta parte de ahí: dar protagonismo a vuestro trabajo, a vuestros servicios y a la experiencia de vuestras clientas</p>
   </div>
@@ -622,9 +623,9 @@ $$('.r').forEach(e=>io.observe(e));
 
 // cifras que cuentan
 if(!quieto){const c=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;c.unobserve(x.target);
-  const e=x.target,fin=parseFloat(e.dataset.n.replace(',','.')),t0=performance.now();
-  const paso=t=>{const k=Math.min((t-t0)/1400,1);e.textContent=(fin*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(paso);else e.textContent=e.dataset.n};
-  requestAnimationFrame(paso)}),{threshold:.6});$$('.num').forEach(e=>c.observe(e));}
+  const e=x.target,fin=parseFloat(e.dataset.n.replace(',','.')),dec=e.dataset.n.includes(',')?1:0,t0=performance.now();
+  const paso=t=>{const k=Math.min((t-t0)/1400,1);e.textContent=(fin*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(paso);else e.textContent=e.dataset.n};
+  requestAnimationFrame(paso)}),{threshold:.6});$$('.num,.cuenta').forEach(e=>c.observe(e));}
 
 // scroll: barra de lectura, parallax, galería horizontal y sección activa
 const barra=$('.progreso'),pista=$('.pista'),fija=$('.fija'),gal=$('.galeria'),capas=$$('[data-par]');
