@@ -308,7 +308,7 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
 .webs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .web{padding:28px;border-radius:24px;background:#fff;box-shadow:0 12px 36px rgba(10,10,10,.09)}
 .web.destacada{background:var(--rosa)}
-.importe{font:400 clamp(34px,7vw,84px)/1 Archivo,sans-serif;white-space:nowrap}
+.importe{font:400 clamp(19px,6.2vw,84px)/1 Archivo,sans-serif;white-space:nowrap}
 .importe small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .web:not(:has(small)) .importe{padding-top:18px}
 .que{margin-top:14px;font-size:15px;line-height:1.45}
@@ -317,7 +317,7 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
 .planes thead td{width:34%}
 .planes thead th{padding:20px 6px;vertical-align:bottom;border-radius:20px 20px 0 0}
 .planes .nom{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:3em}
-.planes b{display:block;margin-top:8px;font:400 clamp(24px,5.2vw,60px)/1 Archivo,sans-serif;white-space:nowrap}
+.planes b{display:block;margin-top:8px;font:400 clamp(24px,4vw,44px)/1 Archivo,sans-serif;white-space:nowrap}
 .planes i{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--gris)}
 .planes thead th.b{background:var(--rosa)}.planes th.b i{color:var(--tinta)}
 .planes tbody th{text-align:left;font-weight:500;padding:14px 8px 14px 0;line-height:1.35}
@@ -333,7 +333,7 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
  .planes{font-size:12.5px}.planes thead td{width:37%}
  .planes thead th{padding:14px 2px}
  .planes .nom{font-size:8.5px;letter-spacing:-.01em;min-height:3.9em}
- .planes b{font-size:clamp(20px,6vw,28px)}.planes i{font-size:11px}
+ .planes b{font-size:clamp(11.5px,3.7vw,26px)}.planes i{font-size:11px}
  .planes tbody td{font-size:11.5px}.planes .si{font-size:20px}
 }
 .precios .todo h3:first-child{margin-top:24px}
@@ -519,17 +519,17 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
       <div class="dentro">
     <h3>La web</h3>
     <div class="webs">
-      <div class="web destacada"><p class="importe">960 €</p><p class="que">La web de la demo, con vuestras fotos y datos reales</p></div>
-      <div class="web"><p class="importe"><small>desde</small> 1.200 €</p><p class="que">Un diseño nuevo, sin comprar la demo. Acordamos enfoque y precio antes de empezar</p></div>
+      <div class="web destacada"><p class="importe">957,60 €</p><p class="que"><strong>10 % de descuento sobre 1.064&nbsp;€</strong>, porque el diseño ya está hecho. Válido si la confirmáis en los 15 días siguientes a presentárosla</p><p class="que">La web de la demo, con ocho páginas y vuestras fotos y datos reales</p></div>
+      <div class="web"><p class="importe"><small>desde</small> 779 €</p><p class="que">Un diseño nuevo de hasta cinco páginas, sin comprar la demo ni aplicar el descuento. Acordamos enfoque y precio antes de empezar</p></div>
     </div>
-    <p class="incluye">Las dos incluyen instalación, medición de visitas y clics, guía de uso, una sesión de explicación y 30 días para corregir fallos</p>
+    <p class="incluye">Las dos incluyen textos, dos rondas de cambios, instalación, medición de visitas y clics, guía de uso, una sesión de explicación y 30 días para corregir fallos y hacer pequeños ajustes</p>
 
     <h3>Después, el mantenimiento</h3>
     <table class="planes">
       <thead><tr><td></td>
-        <th scope="col"><span class="nom">A · Bajo demanda</span><b>40 €</b><i>por hora</i></th>
-        <th scope="col" class="b"><span class="nom">B ·<br>Mantenimiento</span><b>79 €</b><i>al mes</i></th>
-        <th scope="col"><span class="nom">C · Con SEO local</span><b>179 €</b><i>al mes</i></th>
+        <th scope="col"><span class="nom">A · Bajo demanda</span><b>48,40 €</b><i>por hora</i></th>
+        <th scope="col" class="b"><span class="nom">B ·<br>Mantenimiento</span><b>95,59 €</b><i>al mes</i></th>
+        <th scope="col"><span class="nom">C · Con SEO local</span><b>216,59 €</b><i>al mes</i></th>
       </tr></thead>
       <tbody>
         <tr><th scope="row">Cambios en la web</th><td>Por horas</td><td>3 al mes</td><td>3 al mes</td></tr>
@@ -544,7 +544,7 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
       </tbody>
     </table>
     <p class="limite">Hasta 3 cambios pequeños al mes, con un máximo de 1 hora mensual entre estos y la actualización de promociones</p>
-    <p class="iva">Todos los precios se indican sin IVA</p>
+    <p class="iva">Todos los precios incluyen IVA</p>
 
     <details class="claro">
       <summary>Qué incluye cada opción</summary>
@@ -564,10 +564,13 @@ details.aviso .ruta{display:block;font-size:14px;opacity:.75;overflow-wrap:anywh
       <summary>Condiciones</summary>
       <div class="dentro">
         <ul class="lista">
+          <li>1.064 € y 779 € son precios de lanzamiento para mis cinco primeros clientes, a cambio de permiso para mostrar el trabajo</li>
+          <li>El pago es del 50 % al empezar y el 50 % antes de la entrega</li>
+          <li>El plazo parte de dos semanas desde que reciba el primer pago, las fotos y la información necesaria</li>
           <li>El mantenimiento es solo para webs hechas por mí.</li>
           <li>En las opciones B y C, hago los cambios en un máximo de 3 días laborables. Los que no se utilizan no se acumulan</li>
           <li>Las opciones B y C tienen un mínimo de 3 meses. Después, podéis daros de baja avisando con un mes</li>
-          <li>Las páginas o secciones nuevas, los cambios de diseño, las redes y los anuncios se cobran a 40 €/hora o mediante presupuesto</li>
+          <li>Las páginas o secciones nuevas, los cambios de diseño, las redes y los anuncios se cobran a 48,40 €/hora o mediante presupuesto</li>
           <li>El dominio y el alojamiento los paga el salón</li>
           <li>Las fotos las aportáis vosotras; no hago fotografía. Puedo proponer imágenes creadas con IA, que no se presentarán como trabajos vuestros. No están incluidas en estos precios y se presupuestan aparte</li>
           <li>Una estrategia de SEO más amplia se presupuesta aparte.</li>
